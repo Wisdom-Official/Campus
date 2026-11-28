@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Wing | Wisdom Students Calicut North</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            margin: 0;
+        }
+        /* Ensures white students.png logo stays clearly visible on light theme */
+        .logo-on-light {
+            filter: brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(1854%) hue-rotate(176deg) brightness(93%) contrast(96%);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-sky-600 selection:text-white">
+
+    <!-- Navigation Bar (Clean Light Theme) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo using direct <img> tag -->
+                <a href="#" class="flex items-center space-x-3 group focus:outline-none">
+                    <img 
+                        src="students.png" 
+                        alt="Wisdom Students Logo" 
+                        class="h-9 sm:h-11 w-auto object-contain logo-on-light transition-transform duration-300 group-hover:scale-105"
+                        onerror="this.onerror=null; this.classList.remove('logo-on-light'); this.src='https://placehold.co/210x46/0f172a/ffffff?text=WISDOM+STUDENTS';"
+                    >
+                    <div class="hidden sm:block border-l border-slate-300 pl-3">
+                        <span class="block text-[11px] font-bold tracking-wider text-sky-700 uppercase">Calicut North</span>
+                        <span class="block text-sm font-extrabold text-slate-900 tracking-wide">CAMPUS WING</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-semibold text-slate-600 hover:text-sky-700 transition-colors">About Wing</a>
+                    <a href="#initiatives" class="text-sm font-semibold text-slate-600 hover:text-sky-700 transition-colors">Initiatives</a>
+                    <a href="#emblaze" class="text-sm font-semibold text-slate-600 hover:text-sky-700 transition-colors">Emblaze '26</a>
+                    <a href="#register" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-all shadow-sm hover:shadow-md">
+                        Register to Emblaze
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#about" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">About Wing</a>
+            <a href="#initiatives" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">Initiatives</a>
+            <a href="#emblaze" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">Emblaze '26</a>
+            <div class="pt-2">
+                <a href="#register" class="block w-full text-center px-5 py-3 rounded-xl bg-sky-600 text-white font-bold text-base shadow-sm">
+                    Register to Emblaze
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Light Theme) -->
+    <section class="relative bg-gradient-to-b from-slate-50 via-sky-50/40 to-white overflow-hidden border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>WISDOM STUDENTS • CALICUT NORTH</span>
+                    </div>
+                    
+                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900">
+                        Empowering Minds, <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">
+                            Transforming Campuses.
+                        </span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                        The Campus Wing of Wisdom Students Calicut North is dedicated to nurturing academic excellence, ethical leadership, intellectual discourse, and constructive student activism across higher education institutions.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#register" class="inline-flex justify-center items-center px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base transition-all shadow-md hover:shadow-lg">
+                            <span>Register to Emblaze</span>
+                            <i class="fas fa-arrow-right ml-2.5 text-sm"></i>
+                        </a>
+                        <a href="#emblaze" class="inline-flex justify-center items-center px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base transition-all shadow-sm">
+                            View Event Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/50 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-5">
+                            <img 
+                                src="students.png" 
+                                alt="Wisdom Students Emblem" 
+                                class="h-8 sm:h-9 w-auto object-contain logo-on-light"
+                                onerror="this.onerror=null; this.classList.remove('logo-on-light'); this.src='https://placehold.co/180x40/0f172a/ffffff?text=WISDOM+STUDENTS';"
+                            >
+                            <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-100 text-xs font-bold uppercase tracking-wider">
+                                Campus Wing
+                            </span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Core Focus Areas</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-900 text-sm">Academic & Research Mentorship</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Workshops, scholarship guidance, and career orientation for undergraduates & postgraduates.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fas fa-compass"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-900 text-sm">Moral & Value-Based Leadership</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Cultivating principled student leaders committed to social harmony and integrity.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-900 text-sm">Student Welfare & Helpdesk</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Dedicated campus support cells assisting freshers with admissions, hostels, and resources.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics Bar -->
+    <section class="bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">35+</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Active Campus Units</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-sky-600">120+</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Academic Seminars</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">2,500+</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Student Members</div>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-600">100%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Drug-Free Campus Drive</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Upcoming Event: EMBLAZE (Direct Poster <img> + Details) -->
+    <section id="emblaze" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-widest uppercase">Upcoming Flagship Event</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">Emblaze — Campus Delegates Gathering</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Join student delegates across Calicut North for an inspiring evening of vision, leadership, and campus synergy.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <!-- Direct <img> Poster Display -->
+                    <div class="lg:col-span-6 bg-neutral-950 flex items-center justify-center p-4 sm:p-6">
+                        <img 
+                            src="Poster1.jpg" 
+                            alt="Emblaze Campus Delegates Gathering Poster" 
+                            class="w-full max-w-md h-auto rounded-2xl shadow-lg object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/111111/f5e6d3?text=EMBLAZE+-+2026+Dec+12+Koyilandy';"
+                        >
+                    </div>
+
+                    <!-- Event Details & Register CTA -->
+                    <div class="lg:col-span-6 p-8 sm:p-10 space-y-6">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Wisdom Students Kozhikode North</span>
+                            <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">Emblaze 2026</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                A dedicated gathering of campus delegates, student representatives, and aspiring leaders from colleges across Kozhikode North.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Date</p>
+                                    <p class="text-sm font-bold text-slate-900">2026 December 12</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Time</p>
+                                    <p class="text-sm font-bold text-slate-900">6:00 PM Onwards</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Venue</p>
+                                    <p class="text-sm font-bold text-slate-900">Koyilandy, Calicut North</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3">
+                            <a href="#register" class="w-full inline-flex justify-center items-center px-6 py-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base transition-all shadow-md hover:shadow-lg">
+                                <span>Register to Emblaze</span>
+                                <i class="fas fa-arrow-right ml-2.5 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Campus Wing Section -->
+    <section id="about" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-xs font-bold tracking-widest uppercase text-sky-600">Who We Are</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        Redefining Campus Culture with Purpose & Wisdom
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Operating across Arts & Science colleges, Engineering institutes, Medical campuses, and Polytechnic colleges in Northern Kozhikode, the <strong>Wisdom Students Calicut North Campus Wing</strong> fosters an intellectually vibrant and ethically grounded student community.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        We believe campuses are the crucibles of future society. Through constructive dialogues, skill-building workshops, and peer-mentorship ecosystems, we empower students to excel both academically and morally.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-sky-600 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-700">Constructive Student Politics</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-sky-600 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-700">Research & Skill Incubation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-sky-600 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-700">Anti-Narcotics Vigilance</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-sky-600 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-700">Inclusive Student Welfare</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Vision Card -->
+                <div class="bg-slate-50 rounded-3xl p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl shadow-md">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-slate-900">Our Campus Vision</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        "To build peaceful, intellectually stimulating, and value-driven campuses in Calicut North where every student discovers their true potential and contributes positively to humanity."
+                    </p>
+                    <div class="pt-4 border-t border-slate-200">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Campus Wing Jurisdiction</p>
+                        <p class="text-sm font-semibold text-slate-800 mt-1">Higher Education Institutions across Calicut North</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Initiatives Section -->
+    <section id="initiatives" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-bold tracking-widest uppercase text-sky-600">Flagship Programs</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Campus Wing Initiatives</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Structured academic, social, and cultural interventions designed for holistic student development.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-sky-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Scholar's Conclave
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Interactive sessions with academicians, researchers, and civil servants guiding students toward premier universities and fellowships.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-emerald-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Campus Vigil & Anti-Drug Cell
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Proactive awareness campaigns, peer counseling, and creative fests ensuring substance-free, safe learning environments.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-sky-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Ideological & Ethics Forums
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Open campus dialogues, book reviews, and panel discussions addressing contemporary socio-moral questions with clarity.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-indigo-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Skill & Career Bootcamps
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Hands-on training in AI literacy, public speaking, academic writing, and entrepreneurship tailored for college students.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-amber-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Fresher's Helpdesk & Care
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Assisting newly admitted students across Calicut North colleges with admission procedures, hostel accommodation, and study materials.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-rose-300 transition-all duration-300 shadow-sm hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-6">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-3">
+                        Campus Lit & Art Fest
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Celebrating healthy creativity, calligraphy, debate, and literary talent across inter-collegiate platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emblaze Registration Section (Light Theme + Firebase Integration) -->
+    <section id="register" class="py-16 sm:py-24 bg-gradient-to-b from-white to-sky-50/60 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold tracking-widest uppercase">Delegate Registration</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Register to Emblaze
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Confirm your participation for the <strong>Emblaze Campus Delegates Gathering</strong> on December 12, 2026 at Koyilandy. Fill out your details below to reserve your delegate pass.
+                    </p>
+                    
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-500">Official Campus Desk</p>
+                                <p class="text-sm font-semibold text-slate-900 truncate">campus.calicutnorth@wisdomstudents.org</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-pin"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500">Event Venue</p>
+                                <p class="text-sm font-semibold text-slate-900">Koyilandy • Dec 12, 2026 at 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form Card -->
+                <div class="lg:col-span-7">
+                    <form id="emblaze-register-form" class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xl shadow-slate-200/60 space-y-5">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h3 class="font-heading text-xl font-bold text-slate-900">Emblaze Delegate Registration</h3>
+                            <p class="text-xs text-slate-500 mt-1">All fields marked with * are required.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Student Name -->
+                            <div>
+                                <label for="studentName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Student Name *</label>
+                                <input type="text" id="studentName" required placeholder="Enter full name" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20">
+                            </div>
+
+                            <!-- Place -->
+                            <div>
+                                <label for="studentPlace" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Place *</label>
+                                <input type="text" id="studentPlace" required placeholder="e.g., Koyilandy, Vadakara" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Mobile Number -->
+                            <div>
+                                <label for="mobileNumber" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Mobile Number *</label>
+                                <input type="tel" id="mobileNumber" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20">
+                            </div>
+
+                            <!-- WhatsApp Number + Same as Mobile Checkbox -->
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="whatsappNumber" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">WhatsApp Number *</label>
+                                    <label class="inline-flex items-center space-x-1.5 cursor-pointer select-none">
+                                        <input type="checkbox" id="sameAsMobile" class="w-4 h-4 rounded text-sky-600 border-slate-300 focus:ring-sky-500">
+                                        <span class="text-xs font-medium text-sky-700">Same as mobile</span>
+                                    </label>
+                                </div>
+                                <input type="tel" id="whatsappNumber" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20">
+                            </div>
+                        </div>
+
+                        <!-- College Name -->
+                        <div>
+                            <label for="collegeName" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">College / Institution Name *</label>
+                            <input type="text" id="collegeName" required placeholder="e.g., Govt. College Madappally" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20">
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="w-full py-4 px-6 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                            <span>Confirm Registration for Emblaze</span>
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+
+                        <!-- Custom Non-Alert Status Message Box -->
+                        <div id="form-feedback" class="hidden p-4 rounded-xl border text-sm flex items-start space-x-3">
+                            <i id="form-feedback-icon" class="fas fa-check-circle mt-0.5"></i>
+                            <span id="form-feedback-text">Registration completed!</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Light Theme, No Dashboard Link Connected) -->
+    <footer class="bg-slate-900 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-4">
+                    <img 
+                        src="students.png" 
+                        alt="Wisdom Students Footer Logo" 
+                        class="h-9 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/200x45/0f172a/ffffff?text=WISDOM+STUDENTS';"
+                    >
+                    <div class="border-l border-slate-700 pl-4">
+                        <p class="text-white font-heading font-bold text-sm">Wisdom Students Calicut North</p>
+                        <p class="text-xs text-slate-400">Campus Wing • District Committee</p>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3">
+                    <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="X Twitter" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>&copy; 2026 Wisdom Students Calicut North Campus Wing. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#about" class="hover:text-white">About</a>
+                    <a href="#initiatives" class="hover:text-white">Initiatives</a>
+                    <a href="#emblaze" class="hover:text-white">Emblaze</a>
+                    <a href="#register" class="hover:text-white">Register</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK & Interactive Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Provided Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBug2PGAQnUAkRyE5pA7ER8S5QFdw9DrLo",
+            authDomain: "campus-4c87b.firebaseapp.com",
+            projectId: "campus-4c87b",
+            storageBucket: "campus-4c87b.firebasestorage.app",
+            messagingSenderId: "246223370240",
+            appId: "1:246223370240:web:38dda12f2f68aa4e7200e5"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'campus-4c87b';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+
+        // Authenticate before Firestore writes
+        async function ensureAuth() {
+            if (currentUser) return currentUser;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+            } catch (err) {
+                console.warn("Auth fallback:", err.message);
+            }
+            return currentUser;
+        }
+        ensureAuth();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Navigation Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // "Same as mobile" checkbox sync for WhatsApp Number
+            const mobileInput = document.getElementById('mobileNumber');
+            const whatsappInput = document.getElementById('whatsappNumber');
+            const sameCheckbox = document.getElementById('sameAsMobile');
+
+            if (sameCheckbox && mobileInput && whatsappInput) {
+                sameCheckbox.addEventListener('change', () => {
+                    if (sameCheckbox.checked) {
+                        whatsappInput.value = mobileInput.value;
+                        whatsappInput.readOnly = true;
+                        whatsappInput.classList.add('bg-slate-100', 'text-slate-600');
+                    } else {
+                        whatsappInput.readOnly = false;
+                        whatsappInput.classList.remove('bg-slate-100', 'text-slate-600');
+                    }
+                });
+
+                mobileInput.addEventListener('input', () => {
+                    if (sameCheckbox.checked) {
+                        whatsappInput.value = mobileInput.value;
+                    }
+                });
+            }
+
+            // Form Submission to Firebase Firestore
+            const regForm = document.getElementById('emblaze-register-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackIcon = document.getElementById('form-feedback-icon');
+            const feedbackText = document.getElementById('form-feedback-text');
+
+            function showFeedback(message, isError = false) {
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+                feedbackIcon.classList.remove('fa-check-circle', 'fa-exclamation-circle', 'text-emerald-600', 'text-rose-600');
+
+                if (isError) {
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                    feedbackIcon.classList.add('fa-exclamation-circle', 'text-rose-600');
+                } else {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                    feedbackIcon.classList.add('fa-check-circle', 'text-emerald-600');
+                }
+                feedbackText.textContent = message;
+            }
+
+            if (regForm) {
+                regForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('studentName').value.trim();
+                    const place = document.getElementById('studentPlace').value.trim();
+                    const mobile = document.getElementById('mobileNumber').value.trim();
+                    const whatsapp = document.getElementById('whatsappNumber').value.trim();
+                    const college = document.getElementById('collegeName').value.trim();
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>Submitting Registration...</span>';
+
+                    try {
+                        await ensureAuth();
+                        const registrationsRef = collection(db, 'artifacts', appId, 'public', 'data', 'emblaze_registrations');
+                        
+                        await addDoc(registrationsRef, {
+                            name,
+                            place,
+                            mobile,
+                            whatsapp,
+                            college,
+                            event: 'Emblaze 2026',
+                            createdAt: new Date().toISOString(),
+                            serverTime: serverTimestamp()
+                        });
+
+                        showFeedback(`Thank you, ${name}! Your registration for Emblaze 2026 (Dec 12, Koyilandy) is confirmed.`);
+                        regForm.reset();
+                        whatsappInput.readOnly = false;
+                        whatsappInput.classList.remove('bg-slate-100', 'text-slate-600');
+                    } catch (error) {
+                        console.error("Registration error:", error);
+                        showFeedback(`Could not submit right now: ${error.message}. Please verify Firestore rules and try again.`, true);
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>Confirm Registration for Emblaze</span><i class="fas fa-paper-plane text-sm"></i>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
