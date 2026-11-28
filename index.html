@@ -175,30 +175,6 @@
         </div>
     </section>
 
-    <!-- Impact Metrics Bar -->
-    <section class="bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">35+</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Active Campus Units</div>
-                </div>
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-sky-600">120+</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Academic Seminars</div>
-                </div>
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">2,500+</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Student Members</div>
-                </div>
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-600">100%</div>
-                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Drug-Free Campus Drive</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Featured Upcoming Event: EMBLAZE (Direct Poster <img> + Details) -->
     <section id="emblaze" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -581,7 +557,7 @@
             appId: "1:246223370240:web:38dda12f2f68aa4e7200e5"
         };
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'campus-4c87b';
+        const appId = 'campus-4c87b';
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
@@ -592,13 +568,8 @@
         async function ensureAuth() {
             if (currentUser) return currentUser;
             try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
             } catch (err) {
                 console.warn("Auth fallback:", err.message);
             }
