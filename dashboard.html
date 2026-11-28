@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emblaze Dashboard | Wisdom Students Calicut North</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .logo-on-light {
+            filter: brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(1854%) hue-rotate(176deg) brightness(93%) contrast(96%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-600 selection:text-white">
+
+    <!-- Controller Password Gate Overlay -->
+    <div id="controller-auth-gate" class="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-9 shadow-2xl border border-slate-200 space-y-6">
+            <div class="text-center space-y-3">
+                <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center text-2xl mx-auto shadow-sm">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-sky-700">Wisdom Students Calicut North</span>
+                    <h2 class="font-heading text-2xl font-extrabold text-slate-900 mt-1">Controller Access</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Enter the controller passcode to manage Emblaze '26 delegate registrations.</p>
+                </div>
+            </div>
+
+            <form id="controller-login-form" class="space-y-4">
+                <div>
+                    <label for="controller-passcode" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Controller Passcode</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="controller-passcode" 
+                            required 
+                            placeholder="Enter passcode" 
+                            class="w-full px-4 py-3.5 pr-11 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/20"
+                        >
+                        <button type="button" id="toggle-passcode-btn" aria-label="Show or hide passcode" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i class="fas fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                    <p id="passcode-error" class="hidden text-xs font-semibold text-rose-600 mt-2 flex items-center space-x-1.5">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Invalid controller passcode. Please try again.</span>
+                    </p>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+                    <i class="fas fa-unlock-alt"></i>
+                    <span>Unlock Controller Dashboard</span>
+                </button>
+            </form>
+
+            <div class="pt-2 border-t border-slate-100 text-center">
+                <p class="text-[11px] text-slate-400">Authorized Campus Wing Controllers Only</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Header (Fixed Responsive Alignment) -->
+    <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-0">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between sm:h-20 gap-3">
+                <!-- Left Brand & Title -->
+                <div class="flex items-center justify-between sm:justify-start space-x-3 min-w-0">
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <img 
+                            src="students.png" 
+                            alt="Wisdom Students Logo" 
+                            class="h-7 sm:h-9 w-auto object-contain logo-on-light shrink-0"
+                            onerror="this.onerror=null; this.classList.remove('logo-on-light'); this.src='https://placehold.co/190x42/0f172a/ffffff?text=WISDOM+STUDENTS';"
+                        >
+                        <div class="border-l border-slate-300 pl-3 min-w-0">
+                            <div class="flex items-center space-x-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                                <span class="text-sky-700 truncate">Calicut North</span>
+                                <span class="text-slate-300">•</span>
+                                <span class="text-slate-500">Controller</span>
+                            </div>
+                            <h1 class="font-heading text-xs sm:text-base font-extrabold text-slate-900 truncate">
+                                EMBLAZE '26 PORTAL
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Lock Button -->
+                    <button type="button" id="lock-dashboard-mobile" title="Lock Dashboard" class="sm:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">
+                        <i class="fas fa-lock text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Right Status & Actions Bar -->
+                <div class="flex items-center justify-between sm:justify-end space-x-2.5 sm:space-x-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+                    <span id="connection-status" class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 mr-2 animate-pulse"></span>
+                        <span>Connecting...</span>
+                    </span>
+
+                    <div class="flex items-center space-x-2">
+                        <button id="export-csv-btn" class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-[0.98] space-x-2">
+                            <i class="fas fa-download text-emerald-400"></i>
+                            <span>Export CSV</span>
+                        </button>
+                        <button type="button" id="lock-dashboard-desktop" title="Lock Dashboard" class="hidden sm:inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                            <i class="fas fa-lock text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        
+        <!-- Event Summary Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-sky-950 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+                    Live Event Overview
+                </span>
+                <h2 class="font-heading text-lg sm:text-xl font-bold text-white">
+                    Emblaze — Campus Delegates Gathering
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    2026 December 12 • 6:00 PM • Koyilandy, Kozhikode North
+                </p>
+            </div>
+            <div class="flex items-center space-x-3 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 self-start sm:self-center">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-300 font-medium">Last Updated</p>
+                    <p id="last-updated-time" class="text-xs sm:text-sm font-bold text-white">Just now</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Metric 1 -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Delegates</p>
+                    <p id="stat-total" class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">0</p>
+                    <p class="text-xs text-slate-500">Confirmed registrations</p>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Campuses / Colleges</p>
+                    <p id="stat-colleges" class="font-heading text-3xl sm:text-4xl font-extrabold text-sky-600 tracking-tight">0</p>
+                    <p class="text-xs text-slate-500">Unique institutions</p>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-university"></i>
+                </div>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+                <div class="space-y-1">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Places / Locality</p>
+                    <p id="stat-places" class="font-heading text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight">0</p>
+                    <p class="text-xs text-slate-500">Areas represented</p>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Banner (if Firestore permissions fail) -->
+        <div id="error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start space-x-3 shadow-sm">
+            <i class="fas fa-exclamation-triangle mt-0.5 text-rose-600"></i>
+            <span id="error-text">Error loading data.</span>
+        </div>
+
+        <!-- Directory Panel (Filter Toolbar + Data Table / Cards) -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            
+            <!-- Toolbar Header -->
+            <div class="p-4 sm:p-6 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-heading text-base sm:text-lg font-bold text-slate-900">Registered Delegates Directory</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Showing <span id="visible-count" class="font-bold text-slate-800">0</span> of <span id="total-count-sub" class="font-semibold text-slate-700">0</span> entries
+                    </p>
+                </div>
+
+                <!-- Search & College Filter Controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- College Dropdown Filter -->
+                    <div class="relative sm:w-56">
+                        <i class="fas fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <select id="college-filter" aria-label="Filter by College" class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-300/90 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15 truncate">
+                            <option value="">All Colleges</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative sm:w-72">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="search-input" placeholder="Search name, place, mobile..." class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-300/90 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15">
+                        <button id="clear-search-btn" aria-label="Clear Search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop Table View (Hidden on small screens) -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-5 w-14 text-center">#</th>
+                            <th class="py-3.5 px-5">Delegate Details</th>
+                            <th class="py-3.5 px-5">College / Institution</th>
+                            <th class="py-3.5 px-5">Place</th>
+                            <th class="py-3.5 px-5">Contact & WhatsApp</th>
+                            <th class="py-3.5 px-5">Registered</th>
+                            <th class="py-3.5 px-5 text-right w-20">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrations-tbody" class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td colspan="7" class="py-14 text-center text-slate-400">
+                                <i class="fas fa-spinner fa-spin text-2xl mb-2.5 block text-sky-600"></i>
+                                <span class="text-sm font-medium">Loading live registrations from Firebase...</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View (Visible only on small screens for clean alignment) -->
+            <div id="registrations-mobile-list" class="md:hidden divide-y divide-slate-100">
+                <div class="py-12 px-4 text-center text-slate-400">
+                    <i class="fas fa-spinner fa-spin text-xl mb-2 block text-sky-600"></i>
+                    <span class="text-xs font-medium">Loading live registrations...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p class="font-medium">&copy; 2026 Wisdom Students Calicut North • Campus Wing</p>
+            <p>Emblaze Delegate Management System</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div id="copy-toast" class="fixed bottom-5 right-5 z-50 hidden items-center space-x-2 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="copy-toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg shrink-0">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading text-base font-bold text-slate-900">Remove Registration</h3>
+                    <p class="text-xs text-slate-500">This action cannot be undone</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Are you sure you want to remove <span id="delete-target-name" class="font-bold text-slate-900"></span> from the Emblaze delegate list?
+            </p>
+            <div class="flex justify-end space-x-2.5 pt-2">
+                <button id="cancel-delete-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition-colors">
+                    Cancel
+                </button>
+                <button id="confirm-delete-btn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-700 transition-colors shadow-sm">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Realtime Dashboard Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBug2PGAQnUAkRyE5pA7ER8S5QFdw9DrLo",
+            authDomain: "campus-4c87b.firebaseapp.com",
+            projectId: "campus-4c87b",
+            storageBucket: "campus-4c87b.firebasestorage.app",
+            messagingSenderId: "246223370240",
+            appId: "1:246223370240:web:38dda12f2f68aa4e7200e5"
+        };
+
+        // Fixed Project ID so registration form & dashboard always share the exact same Firestore path
+        const appId = 'campus-4c87b';
+        const CONTROLLER_PASSCODE = 'EMBLAZE2026';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let allRecords = [];
+        let pendingDeleteId = null;
+        let unsubscribeSnapshot = null;
+
+        // Controller Password Gate Logic
+        const authGate = document.getElementById('controller-auth-gate');
+        const loginForm = document.getElementById('controller-login-form');
+        const passcodeInput = document.getElementById('controller-passcode');
+        const passcodeError = document.getElementById('passcode-error');
+        const togglePasscodeBtn = document.getElementById('toggle-passcode-btn');
+
+        togglePasscodeBtn.addEventListener('click', () => {
+            const isPassword = passcodeInput.type === 'password';
+            passcodeInput.type = isPassword ? 'text' : 'password';
+            togglePasscodeBtn.innerHTML = isPassword
+                ? '<i class="fas fa-eye-slash text-sm"></i>'
+                : '<i class="fas fa-eye text-sm"></i>';
+        });
+
+        function unlockDashboard() {
+            sessionStorage.setItem('emblaze_controller_unlocked', 'true');
+            authGate.classList.add('hidden');
+            passcodeError.classList.add('hidden');
+            initDashboard();
+        }
+
+        function lockDashboard() {
+            sessionStorage.removeItem('emblaze_controller_unlocked');
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            passcodeInput.value = '';
+            authGate.classList.remove('hidden');
+        }
+
+        document.getElementById('lock-dashboard-mobile').addEventListener('click', lockDashboard);
+        document.getElementById('lock-dashboard-desktop').addEventListener('click', lockDashboard);
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (passcodeInput.value.trim() === CONTROLLER_PASSCODE) {
+                unlockDashboard();
+            } else {
+                passcodeError.classList.remove('hidden');
+                passcodeInput.focus();
+            }
+        });
+
+        const tbody = document.getElementById('registrations-tbody');
+        const mobileList = document.getElementById('registrations-mobile-list');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const collegeFilter = document.getElementById('college-filter');
+        const statusBadge = document.getElementById('connection-status');
+        const errorBanner = document.getElementById('error-banner');
+        const errorText = document.getElementById('error-text');
+
+        // Helper: Escape HTML
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // Helper: Get Initials for Avatar
+        function getInitials(name) {
+            if (!name) return 'D';
+            const parts = name.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        // Helper: Format Timestamp nicely
+        function formatDate(isoStr) {
+            if (!isoStr) return '—';
+            try {
+                const date = new Date(isoStr);
+                if (isNaN(date.getTime())) return '—';
+                return date.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch {
+                return '—';
+            }
+        }
+
+        // Helper: Copy text using execCommand fallback
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            document.getElementById('copy-toast-text').textContent = `${label} copied: ${text}`;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        // Populate College Filter Dropdown dynamically
+        function updateCollegeDropdown(records) {
+            const currentVal = collegeFilter.value;
+            const collegeMap = new Map();
+            records.forEach(r => {
+                const raw = (r.college || '').trim();
+                if (raw) {
+                    const key = raw.toLowerCase();
+                    if (!collegeMap.has(key)) {
+                        collegeMap.set(key, raw);
+                    }
+                }
+            });
+
+            const sortedColleges = Array.from(collegeMap.values()).sort((a, b) => a.localeCompare(b));
+            collegeFilter.innerHTML = '<option value="">All Colleges (' + sortedColleges.length + ')</option>' +
+                sortedColleges.map(c => `<option value="${escapeHtml(c.toLowerCase())}">${escapeHtml(c)}</option>`).join('');
+            
+            if (currentVal && collegeMap.has(currentVal)) {
+                collegeFilter.value = currentVal;
+            }
+        }
+
+        // Apply Search + College Filters
+        function applyFilters() {
+            const q = searchInput.value.toLowerCase().trim();
+            const selectedCollege = collegeFilter.value.toLowerCase().trim();
+
+            clearSearchBtn.classList.toggle('hidden', q.length === 0);
+
+            const filtered = allRecords.filter(r => {
+                const matchesCollege = !selectedCollege || (r.college || '').trim().toLowerCase() === selectedCollege;
+                const matchesSearch = !q ||
+                    (r.name || '').toLowerCase().includes(q) ||
+                    (r.place || '').toLowerCase().includes(q) ||
+                    (r.mobile || '').toLowerCase().includes(q) ||
+                    (r.whatsapp || '').toLowerCase().includes(q) ||
+                    (r.college || '').toLowerCase().includes(q);
+                return matchesCollege && matchesSearch;
+            });
+
+            renderViews(filtered);
+        }
+
+        // Render Both Desktop Table & Mobile Cards
+        function renderViews(records) {
+            document.getElementById('visible-count').textContent = records.length;
+            document.getElementById('total-count-sub').textContent = allRecords.length;
+
+            if (records.length === 0) {
+                const emptyHtml = `
+                    <div class="py-14 px-4 text-center space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-lg">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">No delegates found</p>
+                        <p class="text-xs text-slate-400">Try clearing your search or college filter.</p>
+                    </div>
+                `;
+                tbody.innerHTML = `<tr><td colspan="7">${emptyHtml}</td></tr>`;
+                mobileList.innerHTML = emptyHtml;
+                return;
+            }
+
+            // Desktop Rows
+            tbody.innerHTML = records.map((item, idx) => {
+                const cleanWa = (item.whatsapp || '').replace(/[^0-9]/g, '');
+                const waLink = cleanWa ? `https://wa.me/${cleanWa.length === 10 ? '91' + cleanWa : cleanWa}` : '#';
+                const initials = getInitials(item.name);
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors group">
+                        <td class="py-4 px-5 text-center font-semibold text-slate-400 text-xs">${idx + 1}</td>
+                        <td class="py-4 px-5">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHtml(initials)}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-bold text-slate-900 truncate">${escapeHtml(item.name || '-')}</p>
+                                    <p class="text-[11px] text-slate-400">Delegate ID #${String(idx + 1).padStart(3, '0')}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                                <i class="fas fa-graduation-cap text-slate-400 mr-1.5 text-[11px]"></i>
+                                ${escapeHtml(item.college || '-')}
+                            </span>
+                        </td>
+                        <td class="py-4 px-5 text-slate-700 font-medium text-xs sm:text-sm">
+                            ${escapeHtml(item.place || '-')}
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="flex flex-col space-y-1">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs font-semibold text-slate-800">${escapeHtml(item.mobile || '-')}</span>
+                                    <button type="button" data-copy="${escapeHtml(item.mobile || '')}" data-label="Mobile" class="copy-btn text-slate-400 hover:text-sky-600 text-xs" title="Copy Mobile">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                                <a href="${waLink}" target="_blank" rel="noopener" class="inline-flex items-center space-x-1.5 text-emerald-700 hover:text-emerald-800 text-xs font-medium w-fit">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>${escapeHtml(item.whatsapp || '-')}</span>
+                                </a>
+                            </div>
+                        </td>
+                        <td class="py-4 px-5 text-xs text-slate-500 whitespace-nowrap">
+                            ${formatDate(item.createdAt)}
+                        </td>
+                        <td class="py-4 px-5 text-right">
+                            <button type="button" data-id="${item.id}" data-name="${escapeHtml(item.name || 'this delegate')}" class="delete-btn p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Delete Delegate">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Mobile Cards
+            mobileList.innerHTML = records.map((item, idx) => {
+                const cleanWa = (item.whatsapp || '').replace(/[^0-9]/g, '');
+                const waLink = cleanWa ? `https://wa.me/${cleanWa.length === 10 ? '91' + cleanWa : cleanWa}` : '#';
+                const initials = getInitials(item.name);
+
+                return `
+                    <div class="p-4 space-y-3 bg-white">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center space-x-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-heading font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHtml(initials)}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-[11px] font-bold text-slate-400">#${idx + 1}</span>
+                                        <h4 class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.name || '-')}</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(item.college || '-')}</p>
+                                </div>
+                            </div>
+                            <button type="button" data-id="${item.id}" data-name="${escapeHtml(item.name || 'this delegate')}" class="delete-btn p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0">
+                                <i class="fas fa-trash-alt text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                                <span class="block text-[10px] font-bold uppercase text-slate-400">Place</span>
+                                <span class="font-semibold text-slate-800 mt-0.5 block truncate">${escapeHtml(item.place || '-')}</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                                <span class="block text-[10px] font-bold uppercase text-slate-400">Mobile</span>
+                                <div class="flex items-center justify-between mt-0.5">
+                                    <span class="font-semibold text-slate-800 truncate">${escapeHtml(item.mobile || '-')}</span>
+                                    <button type="button" data-copy="${escapeHtml(item.mobile || '')}" data-label="Mobile" class="copy-btn text-sky-600 ml-1">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[11px] text-slate-400">${formatDate(item.createdAt)}</span>
+                            <a href="${waLink}" target="_blank" rel="noopener" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-semibold">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Attach Copy listeners
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.getAttribute('data-copy');
+                    const lbl = btn.getAttribute('data-label');
+                    if (val) copyToClipboard(val, lbl);
+                });
+            });
+
+            // Attach Delete modal listeners
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pendingDeleteId = btn.getAttribute('data-id');
+                    document.getElementById('delete-target-name').textContent = btn.getAttribute('data-name');
+                    document.getElementById('delete-modal').classList.remove('hidden');
+                });
+            });
+        }
+
+        function updateStats(records) {
+            document.getElementById('stat-total').textContent = records.length;
+            const colleges = new Set(records.map(r => (r.college || '').trim().toLowerCase()).filter(Boolean));
+            const places = new Set(records.map(r => (r.place || '').trim().toLowerCase()).filter(Boolean));
+            document.getElementById('stat-colleges').textContent = colleges.size;
+            document.getElementById('stat-places').textContent = places.size;
+
+            const now = new Date();
+            document.getElementById('last-updated-time').textContent = now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // Filter Event Listeners
+        searchInput.addEventListener('input', applyFilters);
+        collegeFilter.addEventListener('change', applyFilters);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applyFilters();
+            searchInput.focus();
+        });
+
+        // CSV Export
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+            if (allRecords.length === 0) return;
+            const headers = ['Sl No', 'Student Name', 'Place', 'Mobile Number', 'WhatsApp Number', 'College', 'Registered At'];
+            const rows = allRecords.map((r, i) => [
+                i + 1,
+                `"${(r.name || '').replace(/"/g, '""')}"`,
+                `"${(r.place || '').replace(/"/g, '""')}"`,
+                `"${(r.mobile || '').replace(/"/g, '""')}"`,
+                `"${(r.whatsapp || '').replace(/"/g, '""')}"`,
+                `"${(r.college || '').replace(/"/g, '""')}"`,
+                `"${(r.createdAt || '').replace(/"/g, '""')}"`
+            ]);
+
+            const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Emblaze_2026_Registrations_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // Delete Modal Controls
+        document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        });
+
+        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+            if (!pendingDeleteId) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'emblaze_registrations', pendingDeleteId));
+            } catch (err) {
+                errorBanner.classList.remove('hidden');
+                errorText.textContent = "Failed to delete entry: " + err.message;
+            } finally {
+                pendingDeleteId = null;
+                document.getElementById('delete-modal').classList.add('hidden');
+            }
+        });
+
+        // Initialize Auth & Realtime Firestore Sync
+        async function initDashboard() {
+            try {
+                await signInAnonymously(auth);
+
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'emblaze_registrations');
+                if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+                unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
+                    statusBadge.className = "inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80";
+                    statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span><span>Live Synced</span>';
+                    errorBanner.classList.add('hidden');
+
+                    const items = [];
+                    snapshot.forEach(docSnap => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    // Sort newest first in JS memory
+                    items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+                    allRecords = items;
+                    updateStats(allRecords);
+                    updateCollegeDropdown(allRecords);
+                    applyFilters();
+                }, (error) => {
+                    statusBadge.className = "inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80";
+                    statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 mr-2"></span><span>Connection Error</span>';
+                    errorBanner.classList.remove('hidden');
+                    errorText.textContent = "Firestore Error: " + error.message + " — Please update your Firebase Firestore Rules & enable Anonymous Auth.";
+                });
+            } catch (err) {
+                statusBadge.className = "inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80";
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 mr-2"></span><span>Auth Error</span>';
+                errorBanner.classList.remove('hidden');
+                errorText.textContent = "Firebase Auth Error: " + err.message + " — Enable Anonymous sign-in in Firebase Console.";
+            }
+        }
+
+        // Auto-unlock if already verified in current browser tab session
+        if (sessionStorage.getItem('emblaze_controller_unlocked') === 'true') {
+            unlockDashboard();
+        }
+    </script>
+</body>
+</html>
